@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economics Wrapped 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0f0f12;--fg:#f4f1ea;--mut:#a6a39b;--card:#ffffff0d;--line:#ffffff22;--ac:#d7ff4f;--up:#5ee6a0;--dn:#ff7a6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{padding:12px 16px 6px;flex:none}
+#bars{display:flex;gap:4px}#bars i{flex:1;height:3px;background:var(--line);border-radius:3px}#bars i.on{background:var(--ac)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+.brand{font-weight:700}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--ac)}button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.sel{background:var(--ac);color:#111;border-color:var(--ac)}button:disabled{opacity:.35;cursor:default}
+#menu{position:fixed;inset:0;background:#0f0f12f5;z-index:9;display:none;flex-direction:column;gap:8px;padding:24px;overflow:auto;align-items:center}
+#menu.open{display:flex}#menu button{width:min(420px,100%)}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 16px 24px}
+.page{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:safe center;gap:16px;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}}
+.k{color:var(--ac);font-weight:500}
+h1{font-size:clamp(46px,11vw,96px);line-height:.95;letter-spacing:-.04em}
+h2{font-size:clamp(30px,6vw,50px);line-height:1.02;letter-spacing:-.03em}
+.big{font-size:clamp(72px,19vw,170px);font-weight:700;letter-spacing:-.06em;line-height:.9;color:var(--ac)}
+p{color:var(--mut);line-height:1.55}p b{color:var(--fg)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border-radius:12px;padding:9px 12px;position:relative;overflow:hidden}
+.li span{position:relative}.li .fill{position:absolute;left:0;bottom:0;height:3px;background:currentColor;opacity:.7}
+.list{display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid button{border-radius:16px;text-align:left;padding:14px}.grid strong{display:block;font-size:26px}
+svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}.ro{font-size:13px;color:var(--mut);min-height:38px;margin:6px 0}.ro b{color:var(--fg)}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+footer button{flex:1;max-width:200px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+small{color:var(--mut);font-size:12px;line-height:1.5;display:block}
+a{color:var(--ac)}
+.fond{position:fixed;left:0;top:12vh;width:100vw;height:75vh;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 75%)}
+.lg{height:1.6em;max-width:5.5em;object-fit:contain;background:#fff;padding:3px 6px;border-radius:6px;vertical-align:middle;margin-right:10px;box-sizing:content-box}.lgb{height:34px;max-width:150px;padding:6px 10px;margin:0 0 10px;display:block}
+</style></head><body>
+<header><div id="bars"></div><div class="top"><span class="brand">Economics Wrapped <span class="k">2026</span></span><button id="mb" aria-expanded="false">Menu</button></div></header>
+<nav id="menu" aria-label="Chapitres"></nav>
+<main id="main"></main>
+<footer><button id="prev">← Précédent</button><button id="next" class="sel">Suivant →</button></footer>
+<script>
+const S=__S__, R=__R__;
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const pc=v=>(v>0?'+':'')+v.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const cl=v=>v>=0?'up':'dn';
+function fond(){const L=[['KOSPI','var(--ac)',.30],['Pétrole Brent','var(--up)',.20],['CAC 40','var(--fg)',.12],['Bitcoin','var(--dn)',.18]];
+ const all=L.flatMap(l=>S[l[0]].s),mn=Math.min(...all),mx=Math.max(...all),y=v=>20+(mx-v)/(mx-mn)*560;
+ return `<svg class="fond" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><g stroke="var(--fg)" opacity=".05">${[100,200,300,400,500].map(v=>`<line x1="0" x2="1000" y1="${v}" y2="${v}" vector-effect="non-scaling-stroke"/>`).join('')}</g>${L.map(([n,c,o])=>{const v=S[n].s;return `<polyline fill="none" stroke="${c}" stroke-width="2" opacity="${o}" vector-effect="non-scaling-stroke" points="${v.map((p,i)=>i*1000/(v.length-1)+','+y(p)).join(' ')}"/>`}).join('')}</svg>`}
+const LOGO=__L__;const C=__C__;const lg=n=>LOGO[n]?`<img class="lg" src="${LOGO[n]}" alt="">`:'';
+const lgB=n=>lg(n).replace('class="lg"','class="lg lgb"');const H_=[];
+const fr=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const info=(o,u)=>({p:o.p,d:o.d,u});
+const U={'Pétrole Brent':'$ le baril','Or':'$ l’once','Argent':'$ l’once','Bitcoin':'$','Nvidia':'$'};
+const unit=n=>U[n]||'points';
+function chart(vals,labels,color='var(--ac)',marks=[],h){
+ const W=640,H=230,mn=Math.min(...vals),mx=Math.max(...vals),x=i=>8+i*(W-16)/(vals.length-1),y=v=>26+(mx-v)*(H-52)/(mx-mn||1);
+ const id=H_.push({vals,x,y,...h})-1;
+ return `<div class="ro" aria-live="off">Survolez ou touchez la courbe</div><svg data-h="${id}" tabindex="0" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe de cours"><polyline fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" points="${vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>${marks.map((m,k)=>`<g data-m="${k}" style="cursor:pointer"><circle cx="${x(m)}" cy="${y(vals[m])}" r="14" fill="transparent"/><circle cx="${x(m)}" cy="${y(vals[m])}" r="7" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/><text x="${x(m)}" y="${y(vals[m])-13}" text-anchor="middle" font-size="13" fill="var(--fg)">${k+1}</text></g>`).join('')}<text x="8" y="${H-4}" font-size="12" fill="var(--mut)">${labels[0]}</text><text x="${W-8}" y="${H-4}" text-anchor="end" font-size="12" fill="var(--mut)">${labels.at(-1)}</text><g class="cur" style="display:none;pointer-events:none"><line y1="14" y2="${H-20}" stroke="var(--mut)" stroke-dasharray="4 4"/><circle r="6" fill="var(--fg)"/></g></svg>`}
+function point(svg,i){const h=H_[svg.dataset.h],n=h.vals.length;i=Math.max(0,Math.min(n-1,i));svg.dataset.i=i;
+ const g=svg.querySelector('.cur'),x=h.x(i),l=g.firstElementChild,c=g.lastElementChild;g.style.display='';l.setAttribute('x1',x);l.setAttribute('x2',x);c.setAttribute('cx',x);c.setAttribute('cy',h.y(h.vals[i]));
+ const v=(h.p[i]/(h.base??h.p[0])-1)*100;
+ svg.previousElementSibling.innerHTML=`${h.d[i]} · <b>${fr(h.p[i])} ${h.u}</b> · <span class="${cl(v)}">${pc(v)}</span> ${h.since||'depuis le 1er janv.'}`}
+const hover=e=>{const svg=e.target.closest?.('svg[data-h]');if(!svg)return;const r=svg.getBoundingClientRect(),h=H_[svg.dataset.h];point(svg,Math.round(((e.clientX-r.left)/r.width*640-8)/624*(h.vals.length-1)))};
+addEventListener('pointermove',hover);addEventListener('pointerdown',hover);
+function pick(box,items,show){box.innerHTML=items.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
+ const go=i=>{$$('button',box).forEach((b,j)=>{b.classList.toggle('sel',i===j);b.setAttribute('aria-pressed',i===j)});show(i)};
+ box.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};go(0)}
+
+const N={DELL:'Dell',MU:'Micron',AMD:'AMD',TXN:'Texas Instruments',INTC:'Intel',COP:'ConocoPhillips',CVX:'Chevron',MRK:'Merck',XOM:'ExxonMobil',KO:'Coca-Cola',NVDA:'Nvidia',UBER:'Uber',BA:'Boeing',CRWV:'CoreWeave',CRM:'Salesforce',NFLX:'Netflix',ADBE:'Adobe',NKE:'Nike',ORCL:'Oracle',COIN:'Coinbase',
+'STMPA.PA':'STMicroelectronics','TTE.PA':'TotalEnergies','ERF.PA':'Eurofins','MT.AS':'ArcelorMittal','AI.PA':'Air Liquide','EDEN.PA':'Edenred','OR.PA':"L'Oréal",'SAN.PA':'Sanofi','VIE.PA':'Veolia','BVI.PA':'Bureau Veritas','ACA.PA':'Crédit Agricole','BN.PA':'Danone','SGO.PA':'Saint-Gobain','CAP.PA':'Capgemini','RNO.PA':'Renault','EL.PA':'EssilorLuxottica','MC.PA':'LVMH','RMS.PA':'Hermès','KER.PA':'Kering','STLAP.PA':'Stellantis'};
+
+const EV=[
+['30 janv.','Krach des métaux précieux','Trump désigne Kevin Warsh pour diriger la Fed. L’or perd environ 11 % et l’argent environ 31 % en une séance.'],
+['28 févr.','Guerre avec l’Iran','Début du conflit. Le détroit d’Ormuz, par où passe environ un cinquième du pétrole mondial, se retrouve bloqué.'],
+['7 avril','Trêve','Cessez-le-feu de deux semaines annoncé le soir. Le lendemain, le Brent perd 13 % et les Bourses rebondissent.'],
+['12 juin','SpaceX en Bourse','75 milliards de dollars levés : un record pour une introduction.'],
+['Juin','Accord sur Ormuz','Les États-Unis et l’Iran signent un protocole d’accord pour rouvrir le détroit.'],
+['Juillet','La trêve vacille','Reprise des frappes entre les États-Unis et l’Iran : le Brent bondit de près de 10 % le 13 juillet.'],
+['10 sept.','La BCE remonte ses taux','Deuxième hausse de l’année : le taux de dépôt passe à 2,50 %.'],
+['16 sept.','La Fed aussi','Première hausse depuis 2023 : fourchette de 3,75 à 4 %.'],
+['3 nov.','Élections de mi-mandat','Les démocrates remportent les deux chambres du Congrès. Le 5, le S&P 500 perd 4,4 %.'],
+['12 nov.','Séisme chez Nvidia','Jensen Huang démissionne après des révélations sur sa vie privée, dont une relation avec une espionne chinoise présumée. Il est réintégré 11 jours plus tard.'],
+['19 nov.','Anthropic en Bourse','81 milliards de dollars levés : le record de SpaceX tombe.']];
+
+const P=[
+['Accueil',el=>{el.innerHTML=fond()+`<h1>L’année où tout a secoué.</h1><p>Guerre, pétrole, taux, intelligence artificielle : revivez les marchés de 2026, page par page.</p><div class="row"><button class="sel" id="go">Lancer mon Wrapped</button></div>`;$('#go',el).onclick=()=>show(1)}],
+['Le chiffre de l’année',el=>{const s=S['Pétrole Brent'];el.innerHTML=`<p class="k">Le grand gagnant parmi les matières premières suivies</p><div class="big" id="n">0 %</div><h2>pour le pétrole Brent</h2><p>Un baril à <b>${s.last.toLocaleString('fr-FR')} $</b>, après un pic à plus de 118 $ en clôture fin mars.</p><div class="card">${chart(s.s,s.ax,'var(--ac)',[],info(s,unit('Pétrole Brent')))}<small>Base 100 au 31 décembre 2025, points hebdomadaires.</small></div>`;let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);const n=$('#n',el);n.textContent=pc(s.y*(1-(1-k)**3));if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}],
+['La frise de l’année',el=>{el.innerHTML=`<h2>Ce qu’il s’est passé</h2><p>Touchez une date.</p><div class="row" id="t"></div><div class="card" id="d" aria-live="polite" style="min-height:150px"></div>`;pick($('#t',el),EV.map(e=>e[0]),i=>$('#d',el).innerHTML=`<p class="k">${EV[i][0]} 2026</p><h2 style="font-size:28px;margin:6px 0 10px">${EV[i][1]}</h2><p>${EV[i][2]}</p>`)}],
+['Le match des Bourses',el=>{const k=['KOSPI','Nikkei 225','S&P 500','Euro Stoxx 50','Nasdaq','CAC 40'].sort((a,b)=>S[b].y-S[a].y);el.innerHTML=`<h2>Le match des Bourses</h2><p>Touchez un indice pour voir son parcours.</p><div class="list" id="l"></div><div class="card" id="c"></div>`;const max=Math.max(...k.map(n=>Math.abs(S[n].y)));$('#l',el).innerHTML=k.map((n,i)=>`<button class="li" data-n="${n}"><span>${i+1}</span><span>${lg(n)}${n}</span><span class="${cl(S[n].y)}">${pc(S[n].y)}</span><span class="fill ${cl(S[n].y)}" style="width:${Math.abs(S[n].y)/max*100}%"></span></button>`).join('');const sh=n=>{$$('.li',el).forEach(b=>b.style.borderColor=b.dataset.n===n?'var(--ac)':'');$('#c',el).innerHTML=`<b>${lg(n)}${n}</b>${chart(S[n].s,S[n].ax,'var(--ac)',[],info(S[n],unit(n)))}`};$('#l',el).onclick=e=>{const b=e.target.closest('button');if(b)sh(b.dataset.n)};sh(k[0])}],
+...[['Le top 10',0],['Les flops',1]].map(([titre,w])=>[titre,el=>{el.innerHTML=`<h2>${titre}</h2><div class="row" id="m"></div><div class="list" id="l"></div><div class="card" id="c"></div><small>Sélection : ${R.cac.length} valeurs du CAC 40 et ${R.us.length} grandes valeurs américaines choisies (pas tout le marché). Cours hors dividendes.</small>`;let m='cac';const draw=()=>{const a=w?[...R[m]].reverse():R[m],L=a.slice(0,10),max=Math.max(...L.map(r=>Math.abs(r.y)));$('#l',el).innerHTML=L.map((r,i)=>`<button class="li" data-i="${i}"><span>${i+1}</span><span>${lg(r.t)}${N[r.t]||r.t}</span><span class="${cl(r.y)}">${pc(r.y)}</span><span class="fill ${cl(r.y)}" style="width:${Math.abs(r.y)/max*100}%"></span></button>`).join('');const sh=i=>{const r=L[i];$('#c',el).innerHTML=`<b>${lg(r.t)}${N[r.t]||r.t}</b>${chart(r.s,['31/12','02/12'],r.y>=0?'var(--up)':'var(--dn)',[],info(r,m==='cac'?'€':'$'))}`};$('#l',el).onclick=e=>{const b=e.target.closest('button');if(b)sh(+b.dataset.i)};sh(0)};
+pick($('#m',el),['France','États-Unis'],i=>{m=i?'us':'cac';draw()})}]),
+['Le comeback de l’année',el=>{const w=C.w,i0=C.p.indexOf(Math.min(...C.p)),dt=x=>new Date(x).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),eu=(v,u)=>fr(v)+' '+u;
+ el.innerHTML=`<p class="k">L’action qui a le plus rebondi après avoir touché un creux</p><div class="big up" id="n">0 %</div><h2>${lg(w.t)}${w.n}</h2><p>Tombée à <b>${eu(w.lo,'$')}</b> le ${dt(w.lod)} (<span class="dn">${pc(w.drop)}</span> sur l’année), l’action est remontée à <b>${eu(w.last,'$')}</b> le 2 décembre.</p><div class="card">${chart(C.p,['31/12','02/12'],'var(--up)',[i0],{p:C.p,d:C.d,u:'$'})}<small>Le point marque le creux de l’année. Cours de clôture quotidiens.</small></div><div class="grid">${[...C.pod.map((x,k)=>[k+2,x,'$']),['🇫🇷',C.fr,'€']].map(([r,x,u])=>`<div class="card"><small>${r==='🇫🇷'?'En France':r+'e'}</small><h2 style="font-size:22px">${x.n}</h2><p><span class="up">${pc(x.reb)}</span> depuis son creux du ${dt(x.lod)}, après <span class="dn">${pc(x.drop)}</span></p></div>`).join('')}</div><small>Méthode : actions du CAC 40 et de notre sélection américaine ayant perdu au moins 20 % par rapport au 31 décembre 2025, classées selon leur hausse entre leur plus bas de clôture de 2026 et le 2 décembre.</small>`;
+ $$('[data-m] text',el).forEach(x=>x.remove());
+ let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100),n=$('#n',el);if(!n)return;n.textContent=pc(w.reb*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}],
+['Refuge ou montagnes russes ?',el=>{const k=['Pétrole Brent','Or','Argent','Bitcoin'];el.innerHTML=`<h2>Refuges ou montagnes russes ?</h2><p>L’or n’a pas toujours protégé cette année.</p><div class="grid" id="g">${k.map(n=>`<button data-n="${n}">${n}<strong class="${cl(S[n].y)}">${pc(S[n].y)}</strong></button>`).join('')}</div><div class="card" id="c"></div>`;const sh=n=>{$$('#g button',el).forEach(b=>b.style.borderColor=b.dataset.n===n?'var(--ac)':'');$('#c',el).innerHTML=`<b>${n}</b>${chart(S[n].s,S[n].ax,'var(--ac)',[],info(S[n],unit(n)))}`};$('#g',el).onclick=e=>{const b=e.target.closest('button');if(b)sh(b.dataset.n)};sh('Or')}],
+['Inflation et taux',el=>{el.innerHTML=`<p class="k">Zone euro, novembre (estimation rapide)</p><div class="big">3,7 %</div><h2>d’inflation sur un an</h2><p>Elle était de <b>1,7 % en janvier</b> et de <b>4,0 % en octobre</b>. La cible de la BCE est de 2 %.</p><div class="grid"><div class="card">Taux de dépôt BCE<h2>2,50 %</h2><small>Prochaine décision : 17 décembre</small></div><div class="card">Taux directeur Fed<h2>3,75–4 %</h2><small>Prochaine décision : 9 décembre</small></div><div class="card">Taux américain à 10 ans<h2>5,08 %</h2><small>Contre 4,16 % fin 2025</small></div></div>`}],
+['La saga Nvidia',el=>{const d=S.nvd,v=d.map(x=>x[1]),f=x=>d.findIndex(y=>y[0]===x),M=[['2026-10-29','Les révélations','Selon le New York Times, une femme d’affaires proche de Jensen Huang renseignait Pékin. Nvidia dément.'],['2026-11-05','Krach post-élections','Deux jours après les élections de mi-mandat, tout le secteur des puces décroche.'],['2026-11-12','La démission','Jensen Huang quitte son poste de directeur général.'],['2026-11-20','Le point bas','Dernière séance avant l’annonce du retour.'],['2026-11-23','Le retour','Réintégration annoncée : l’action bondit d’environ 31 % en une séance.']];el.innerHTML=`${lg('Nvidia').replace('class="lg"','class="lg lgb"')}<h2>La saga Nvidia</h2><p>Touchez un numéro sur la courbe.</p><div class="card" id="c">${chart(v,['1er oct.','2 déc.'],'var(--ac)',M.map(m=>f(m[0])),{p:v,d:d.map(x=>x[0].split('-').reverse().join('/')),u:'$',since:'depuis le 1er oct.'})}</div><div class="row" id="t"></div><div class="card" id="d" aria-live="polite"></div><small>Une date commune ne prouve pas qu’un événement explique à lui seul un mouvement de cours.</small>`;pick($('#t',el),M.map((m,i)=>i+1),i=>{const m=M[i];$('#d',el).innerHTML=`<p class="k">${m[0].split('-').reverse().join('/')} · clôture ${v[f(m[0])].toLocaleString('fr-FR')} $</p><h2 style="font-size:26px;margin:6px 0">${m[1]}</h2><p>${m[2]}</p>`});$$('[data-m]',el).forEach(g=>g.onclick=()=>$$('#t button',el)[+g.dataset.m].click())}],
+['Les nouveautés',el=>{el.innerHTML=`<h2>Les nouveaux venus</h2><p>Les grandes arrivées en Bourse.</p><div class="card"><p class="k">19 novembre</p>${lgB('Anthropic')}<h2>Anthropic</h2><p><b>81,3 Md$ levés</b> à 83 $ l’action. La plus grosse introduction de l’histoire.</p></div><div class="card"><p class="k">12 juin</p>${lgB('SpaceX')}<h2>SpaceX</h2><p><b>75 Md$ levés</b> à 135 $ l’action, pour environ 1 770 Md$ de valorisation.</p></div><div class="card"><p class="k">Juillet</p>${lgB('SK hynix')}<h2>SK hynix</h2><p><b>26,5 Md$ levés</b> par le fabricant coréen de mémoire pour son arrivée au Nasdaq, déjà coté à Séoul.</p></div>`}],
+['Et si vous aviez investi ?',el=>{const k=['Pétrole Brent','KOSPI','Nikkei 225','S&P 500','CAC 40','Nvidia','Or','Bitcoin','Argent'];el.innerHTML=`<h2>Et si vous aviez investi ?</h2><label for="r">Montant placé le 1er janvier : <b id="m"></b></label><input id="r" type="range" min="100" max="10000" step="100" value="1000"><div class="row" id="a"></div><div class="card"><p>Il vaudrait aujourd’hui</p><div class="big" id="v" style="font-size:clamp(48px,12vw,100px)"></div><p id="g"></p></div><small>Simulation simplifiée : sans frais, impôts, dividendes ni effet de change. Les performances passées ne prédisent rien.</small>`;let n=k[0];const up=()=>{const a=+$('#r',el).value,f=a*(1+S[n].y/100);$('#m',el).textContent=a.toLocaleString('fr-FR')+' €';$('#v',el).textContent=Math.round(f).toLocaleString('fr-FR')+' €';$('#g',el).innerHTML=`<span class="${cl(S[n].y)}">${pc(S[n].y)}</span> sur ${n}`};$('#r',el).oninput=up;pick($('#a',el),k,i=>{n=k[i];up()})}],
+['Le quiz',el=>{const Q=[['Quelle action du CAC 40 a le plus monté ?',['LVMH','STMicroelectronics','Renault'],1],['L’argent métal, sur l’année ?',['Environ +30 %','À peu près stable','Environ −37 %'],2],['Qui détient le record d’introduction en Bourse ?',['Anthropic','SpaceX','Saudi Aramco'],0],['Le taux de dépôt de la BCE est de…',['1,50 %','2,50 %','4,00 %'],1]];let i=0,s=0;const draw=()=>{if(i===Q.length){el.innerHTML=`<p class="k">Votre score</p><div class="big">${s}/${Q.length}</div><h2>${s===4?'Trader de l’année':s>=2?'Bon suivi des marchés':'Une deuxième lecture s’impose'}</h2><div class="row"><button class="sel" id="re">Rejouer</button></div>`;$('#re',el).onclick=()=>{i=s=0;draw()};return}const q=Q[i];el.innerHTML=`<p class="k">Question ${i+1} sur ${Q.length}</p><h2>${q[0]}</h2><div class="list">${q[1].map((a,j)=>`<button data-j="${j}">${a}</button>`).join('')}</div><p id="f" aria-live="polite"></p>`;$('.list',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;const bs=$$('.list button',el);bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add('sel');bs[q[2]].style.opacity=1;if(+b.dataset.j===q[2]){s++;$('#f',el).textContent='Bien joué !'}else $('#f',el).textContent='Raté : la bonne réponse est surlignée.';const n=document.createElement('button');n.textContent='Continuer';n.onclick=()=>{i++;draw()};el.append(n)}};draw()}],
+['Le récap',el=>{el.innerHTML=`<p class="k">Votre 2026 en cinq lignes</p><h2>Le récap</h2><div class="card list" style="gap:12px">${[['Matière première','Brent '+pc(S['Pétrole Brent'].y)],['Indice suivi','KOSPI '+pc(S.KOSPI.y)],['Top CAC 40',N[R.cac[0].t]+' '+pc(R.cac[0].y)],['Top US (sélection)',N[R.us[0].t]+' '+pc(R.us[0].y)],['Mot de l’année','Volatilité']].map(r=>`<div><small>${r[0]}</small><h2 style="font-size:26px">${r[1]}</h2></div>`).join('')}</div><p><b>À suivre :</b> la Fed le 9 décembre, la BCE le 17.</p><div class="row"><button id="re">Recommencer</button></div>`;$('#re',el).onclick=()=>show(0)}]];
+
+let cur=0;
+function show(i){cur=Math.max(0,Math.min(P.length-1,i));const m=$('#main'),el=document.createElement('section');el.className='page';m.replaceChildren(el);P[cur][1](el);m.scrollTop=0;
+ $('#bars').innerHTML=P.map((_,j)=>`<i class="${j<=cur?'on':''}"></i>`).join('');$('#prev').disabled=!cur;$('#next').disabled=cur===P.length-1;menu(false)}
+function menu(o){$('#menu').classList.toggle('open',o);$('#mb').setAttribute('aria-expanded',o);$('#mb').textContent=o?'Fermer':'Menu'}
+$('#menu').innerHTML=P.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+$('#menu').onclick=e=>{const b=e.target.closest('button');b?show(+b.dataset.i):menu(false)};
+$('header').style.position='relative';$('header').style.zIndex=10;
+$('#mb').onclick=()=>menu(!$('#menu').classList.contains('open'));$('#menu').style.paddingTop='80px';
+$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);if(e.target.tagName==='INPUT')return;const g=e.target.closest?.('svg[data-h]');if(g&&/Arrow(Left|Right)/.test(e.key)){point(g,+(g.dataset.i??0)+(e.key==='ArrowRight'?1:-1));return}if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let tx,ty;$('#main').addEventListener('touchstart',e=>{tx=e.target.closest('input,svg')?null:e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('#main').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))show(cur-Math.sign(dx))},{passive:true});
+show(0);
+</script></body></html>
