@@ -1,9 +1,9 @@
 # Economics Wrapped 2026
 
-Le récap de l'année économique et boursière 2026, façon « Wrapped » : une page web interactive.
+Le récap de l'année économique et boursière 2026, façon « Wrapped »  
 
 ## Contenu
-- Les chiffres et la frise de l'année
+- Des chiffres clés
 - Le match des Bourses, le top 10 et les flops (CAC 40 et sélection d'actions américaines)
 - Matières premières, bitcoin, inflation et taux
 - La saga Nvidia sur une courbe annotée
@@ -15,10 +15,6 @@ Les valeurs s'affichent au survol (ou au toucher) des graphiques.
 Ouvrir `index.html` dans un navigateur. Pour le reconstruire après modification de `src/` :
 
     python build.py
-
-## Données
-Cours issus de Yahoo Finance, arrêtés à la clôture du 2 décembre 2026. Variations de cours, hors dividendes.
-Ceci n'est pas un conseil en investissement.
 
 ## Sources
 
