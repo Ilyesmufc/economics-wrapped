@@ -11,6 +11,9 @@ Le récap de l'année économique et boursière 2026, façon « Wrapped »
 
 Les valeurs s'affichent au survol (ou au toucher) des graphiques.
 
+## Méthodologie
+La façon dont les chiffres ont été obtenus et calculés est détaillée dans [METHODOLOGIE.md](METHODOLOGIE.md). Les scripts de collecte sont dans le dossier [`scripts/`](scripts/).
+
 ## Utilisation
 Ouvrir `index.html` dans un navigateur. Pour le reconstruire après modification de `src/` :
 
