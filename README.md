@@ -44,3 +44,9 @@ Ouvrir `index.html` dans un navigateur. Pour le reconstruire après modification
 - [Introduction de SpaceX (Reuters via The Star)](https://www.thestar.com.my/tech/tech-news/2026/06/12/factbox-elon-musk039s-spacex-kicks-off-mega-ipo-wave-with-75-billion-haul)
 - [Introductions 2026 (DealRoom)](https://dealroom.net/blog/the-biggest-ipos)
 - [Krach des métaux (Yahoo Finance)](https://finance.yahoo.com/news/silver-gold-tumble-triggers-major-183300200.html)
+
+## Auteur
+
+Mohamed Ilyes Khazraoui, étudiant en économie-gestion à l'Université Paris-Saclay et à 42 Paris.
+
+[LinkedIn](https://www.linkedin.com/in/mohamed-khazraoui-042106264/)
