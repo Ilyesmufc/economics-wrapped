@@ -9,9 +9,8 @@ CAC40 = ("AC.PA AI.PA AIR.PA MT.AS CS.PA BNP.PA EN.PA BVI.PA CAP.PA CA.PA ACA.PA
          "VIE.PA DG.PA").split()
 
 # Sélection de grandes capitalisations américaines (ce n'est pas tout le S&P 500).
-# SanDisk (SNDK) était prévu mais ses données n'étaient pas disponibles lors de la collecte du 3 décembre.
 USA = ("AAPL MSFT NVDA GOOGL AMZN META TSLA AVGO BRK-B LLY JPM V MA UNH XOM CVX COP WMT COST PG "
-       "JNJ HD ORCL NFLX AMD INTC MU QCOM TXN CRM ADBE IBM CSCO DELL PLTR CRWV BA CAT GE LMT "
+       "JNJ HD ORCL NFLX AMD INTC MU QCOM TXN CRM ADBE IBM CSCO DELL SNDK PLTR CRWV BA CAT GE LMT "
        "RTX NOC KO PEP MCD NKE DIS BAC WFC GS MS C PFE MRK ABBV TMO UBER PYPL COIN").split()
 
 

@@ -72,7 +72,7 @@ function pick(box,items,show){box.innerHTML=items.map((t,i)=>`<button data-i="${
  const go=i=>{$$('button',box).forEach((b,j)=>{b.classList.toggle('sel',i===j);b.setAttribute('aria-pressed',i===j)});show(i)};
  box.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};go(0)}
 
-const N={DELL:'Dell',MU:'Micron',AMD:'AMD',TXN:'Texas Instruments',INTC:'Intel',COP:'ConocoPhillips',CVX:'Chevron',MRK:'Merck',XOM:'ExxonMobil',KO:'Coca-Cola',NVDA:'Nvidia',UBER:'Uber',BA:'Boeing',CRWV:'CoreWeave',CRM:'Salesforce',NFLX:'Netflix',ADBE:'Adobe',NKE:'Nike',ORCL:'Oracle',COIN:'Coinbase',
+const N={DELL:'Dell',SNDK:'SanDisk',MU:'Micron',AMD:'AMD',TXN:'Texas Instruments',INTC:'Intel',COP:'ConocoPhillips',CVX:'Chevron',MRK:'Merck',XOM:'ExxonMobil',KO:'Coca-Cola',NVDA:'Nvidia',UBER:'Uber',BA:'Boeing',CRWV:'CoreWeave',CRM:'Salesforce',NFLX:'Netflix',ADBE:'Adobe',NKE:'Nike',ORCL:'Oracle',COIN:'Coinbase',
 'STMPA.PA':'STMicroelectronics','TTE.PA':'TotalEnergies','ERF.PA':'Eurofins','MT.AS':'ArcelorMittal','AI.PA':'Air Liquide','EDEN.PA':'Edenred','OR.PA':"L'Oréal",'SAN.PA':'Sanofi','VIE.PA':'Veolia','BVI.PA':'Bureau Veritas','ACA.PA':'Crédit Agricole','BN.PA':'Danone','SGO.PA':'Saint-Gobain','CAP.PA':'Capgemini','RNO.PA':'Renault','EL.PA':'EssilorLuxottica','MC.PA':'LVMH','RMS.PA':'Hermès','KER.PA':'Kering','STLAP.PA':'Stellantis'};
 
 const EV=[

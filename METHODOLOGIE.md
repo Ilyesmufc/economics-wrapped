@@ -37,7 +37,7 @@ C'est une variation de **cours**, sans les dividendes. Pour une action qui verse
 ## 4. Le top 10 et les flops
 
 - **France** : les 40 valeurs du CAC 40.
-- **États-Unis** : une **sélection** de 59 grandes entreprises américaines (tech, énergie, banques, santé, consommation...). Ce n'est pas tout le marché américain, d'où le mot « sélection » sur la page.
+- **États-Unis** : une **sélection** de 60 grandes entreprises américaines (tech, énergie, banques, santé, consommation...). Ce n'est pas tout le marché américain, d'où le mot « sélection » sur la page.
 - Chaque titre est classé selon sa variation de cours sur la période. Le top 10 prend les 10 premiers, les flops les 10 derniers.
 - J'écarte les titres qui n'ont pas un historique complet sur l'année (entrée en Bourse en cours d'année, données manquantes).
 - Les prix sont dans la devise de cotation : euros pour Paris, dollars pour les États-Unis. Il n'y a **pas de conversion de change**.
@@ -89,7 +89,6 @@ Avant publication, j'ai :
 - Variations de cours **hors dividendes**.
 - Pas de conversion de change entre euros et dollars.
 - La sélection américaine reste un choix : elle ne représente pas tout le marché.
-- SanDisk (SNDK) faisait partie de la sélection prévue, mais ses données n'étaient pas disponibles au moment de la collecte, donc il n'apparaît pas dans le classement.
 - Pour l'or, l'argent et le Brent, les cours sont ceux des contrats futures, qui peuvent différer légèrement du prix au comptant.
 - Les données Yahoo Finance peuvent être corrigées a posteriori : relancer les scripts plus tard peut donner de petits écarts.
 
