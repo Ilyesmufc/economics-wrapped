@@ -11,6 +11,9 @@ Le récap de l'année économique et boursière 2026, façon « Wrapped »
 
 Les valeurs s'affichent au survol (ou au toucher) des graphiques.
 
+## Le projet
+J'ai eu l'idée d'un « Wrapped » de l'année économique, sur le modèle du récap annuel de Spotify. J'ai choisi le contenu : les indicateurs à suivre, les classements, la règle du comeback de l'année, et les événements marquants avec leurs sources. J'ai ensuite vérifié chaque chiffre à partir des cours bruts et recoupé les événements avec la presse.
+
 ## Méthodologie
 La façon dont les chiffres ont été obtenus et calculés est détaillée dans [METHODOLOGIE.md](METHODOLOGIE.md). Les scripts de collecte sont dans le dossier [`scripts/`](scripts/).
 
