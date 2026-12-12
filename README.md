@@ -2,6 +2,16 @@
 
 Le récap de l'année économique et boursière 2026, façon « Wrapped »  
 
+## Pourquoi Economics Wrapped ?
+
+Chaque mois de décembre, c'est le même rituel : mes amis partagent leur Spotify Wrapped, leurs artistes les plus écoutés, leurs heures de musique, leur « personnalité musicale ». Cette année, en faisant défiler leurs stories, je me suis posé une question : et si l'économie avait, elle aussi, son récap de l'année ?
+
+Je suis étudiant en économie-gestion et passionné par les marchés. En 2026, il s'est passé énormément de choses : la guerre avec l'Iran et le pétrole qui s'envole, les banques centrales qui remontent leurs taux, des introductions en Bourse record, la saga Nvidia… Mais ces informations sont éparpillées dans des dizaines d'articles, souvent trop techniques pour ceux qui ne suivent pas la finance au quotidien.
+
+En parallèle, j'ai découvert la programmation il y a peu, notamment avec la piscine de 42 Paris. J'ai eu envie de réunir mes deux centres d'intérêt dans un projet concret : une page simple, visuelle et interactive, qui raconte l'année économique comme on raconte une année musicale. Avec des classements, des tops et des flops, un quiz, et des graphiques qu'on peut explorer.
+
+Economics Wrapped 2026, c'est ça : l'année des marchés, en quelques pages à faire défiler.
+
 ## Contenu
 - Des chiffres clés
 - Le match des Bourses, le top 10 et les flops (CAC 40 et sélection d'actions américaines)
